@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Utilisateurs{% endblock %}
+{% block content %}<h1>Utilisateurs</h1><p><a href="{{ url_for('admin.user_new') }}">+ Nouvel utilisateur</a></p>
+<table><tr><th>#</th><th>Identifiant</th><th>Nom</th><th>Rôle</th><th>2FA</th><th>État</th><th>Actions</th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.full_name }}</td><td>{{ u.role }}</td>
+<td>{{ "oui" if u.totp_secret_enc else "non" }}</td>
+<td>{% if not u.active %}désactivé{% elif u.is_locked() %}<span class="err">verrouillé</span>{% else %}actif{% endif %}</td>
+<td>
+<form method="post" action="{{ url_for('admin.user_toggle', uid=u.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="small">{{ "Désactiver" if u.active else "Activer" }}</button></form>
+{% if u.is_locked() %}<form method="post" action="{{ url_for('admin.user_unlock', uid=u.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="small">Déverrouiller</button></form>{% endif %}
+</td></tr>{% endfor %}</table>{% endblock %}

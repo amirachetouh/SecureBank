@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_form.html" import render %}{% block title %}Profil{% endblock %}
+{% block content %}<h1>Profil</h1>
+<div class="card"><p><b>{{ current_user.full_name }}</b> — rôle : {{ current_user.role }}</p>
+<p>Double authentification : {% if current_user.totp_secret %}<span class="ok">activée</span>{% else %}désactivée — <a href="{{ url_for('auth.setup_2fa') }}">l'activer</a>{% endif %}</p></div>
+<h2>Changer le mot de passe</h2>{{ render(form, "Changer") }}{% endblock %}

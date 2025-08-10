@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_form.html" import render %}{% block title %}Activer la 2FA{% endblock %}
+{% block content %}<h1>Activer la double authentification</h1>
+<div class="card"><p>Ajoutez ce secret dans Google Authenticator / Aegis / FreeOTP :</p>
+<p class="mono">{{ secret }}</p><p class="small mono">{{ uri }}</p></div>
+{{ render(form, "Activer") }}{% endblock %}

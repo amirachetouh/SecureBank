@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureBank — {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('bank.dashboard') }}">SecureBank</a>
+  {% if current_user.is_authenticated %}
+  <nav>
+    <a href="{{ url_for('bank.dashboard') }}">Comptes</a>
+    {% if has_perm('transactions:create_any') or has_perm('transactions:create_own') %}<a href="{{ url_for('bank.transfer') }}">Virement</a>{% endif %}
+    {% if has_perm('accounts:create') %}<a href="{{ url_for('bank.account_new') }}">Ouvrir un compte</a>{% endif %}
+    {% if has_perm('users:manage') %}<a href="{{ url_for('admin.users') }}">Utilisateurs</a>{% endif %}
+    {% if has_perm('audit:read') %}<a href="{{ url_for('admin.audit') }}">Audit</a>{% endif %}
+    <a href="{{ url_for('auth.profile') }}">{{ current_user.username }} ({{ current_user.role }})</a>
+    <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="link">Déconnexion</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

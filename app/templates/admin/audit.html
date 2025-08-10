@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Journal d'audit{% endblock %}
+{% block content %}<h1>Journal d'audit</h1>
+{% if chain_ok %}<div class="flash ok">Intégrité de la chaîne vérifiée : aucune entrée modifiée ou supprimée.</div>
+{% else %}<div class="flash error">ALERTE : chaîne d'audit rompue à l'entrée #{{ bad_id }} (modification ou suppression détectée).</div>{% endif %}
+<table><tr><th>#</th><th>Date (UTC)</th><th>Utilisateur</th><th>Action</th><th>Cible</th><th>IP</th><th>Résultat</th></tr>
+{% for l in logs %}<tr><td>{{ l.id }}</td><td>{{ l.ts.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ l.username or '-' }}</td>
+<td>{{ l.action }}</td><td class="small">{{ l.target or '' }}</td><td>{{ l.ip or '' }}</td>
+<td>{% if l.success %}<span class="ok">OK</span>{% else %}<span class="err">ÉCHEC</span>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

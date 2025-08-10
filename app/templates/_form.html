@@ -1,0 +1,10 @@
+{% macro render(form, submit="Valider") %}
+<form method="post" class="card form" autocomplete="off">
+  {{ form.hidden_tag() }}
+  {% for f in form if f.widget.input_type != 'hidden' %}
+    <label>{{ f.label.text }} {{ f() }}</label>
+    {% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}
+  {% endfor %}
+  <button>{{ submit }}</button>
+</form>
+{% endmacro %}

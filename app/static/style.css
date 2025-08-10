@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f8;color:#1c2430}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1.5rem;background:#0f3d2e;color:#fff}
+header a{color:#fff;text-decoration:none;margin-right:1rem}
+.brand{font-weight:700;font-size:1.2rem}
+main{max-width:1000px;margin:1.5rem auto;padding:0 1rem}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem}
+.form{display:flex;flex-direction:column;gap:.75rem;max-width:460px}
+.form label{display:flex;flex-direction:column;font-size:.9rem;gap:.3rem}
+input,select{padding:.5rem;border:1px solid #c5cdd5;border-radius:6px;font-size:1rem}
+button{background:#0f3d2e;color:#fff;border:0;border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:1rem}
+button.small{font-size:.8rem;padding:.3rem .6rem}
+button.link{background:none;padding:0;color:#fff;text-decoration:underline}
+.inline{display:inline}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dde3e8}
+th,td{padding:.5rem .6rem;border-bottom:1px solid #eef1f4;text-align:left}
+th{background:#eef2f0;font-size:.85rem}
+.r{text-align:right}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.small{font-size:.8rem}
+.flash{padding:.7rem 1rem;border-radius:6px;margin-bottom:1rem}
+.flash.ok{background:#e3f4ea;color:#165c36}
+.flash.error{background:#fbe5e5;color:#8a1c1c}
+.ok{color:#165c36}.err{color:#a11d1d;font-size:.85rem}

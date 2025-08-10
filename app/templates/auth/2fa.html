@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% from "_form.html" import render %}{% block title %}Double authentification{% endblock %}
+{% block content %}<h1>Double authentification</h1><p>Entrez le code de votre application d'authentification.</p>{{ render(form, "Vérifier") }}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Erreur{% endblock %}
+{% block content %}<div class="card"><h1>Erreur {{ code }}</h1>
+<p>{% if code == 403 %}Accès refusé.{% elif code == 404 %}Page introuvable.{% elif code == 401 %}Authentification requise.{% else %}La requête n'a pas pu être traitée.{% endif %}</p>
+<a href="{{ url_for('bank.dashboard') }}">Retour</a></div>{% endblock %}
