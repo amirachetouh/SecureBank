@@ -1,0 +1,31 @@
+# /etc/systemd/system/securebank.service
+[Unit]
+Description=SecureBank (gunicorn)
+After=network.target
+
+[Service]
+User=securebank
+Group=securebank
+WorkingDirectory=/opt/securebank
+EnvironmentFile=/opt/securebank/.env
+Environment=TRUST_PROXY=1
+ExecStart=/opt/securebank/venv/bin/gunicorn -w 3 -b 127.0.0.1:8000 run:app
+Restart=on-failure
+
+# Bac à sable systemd
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/securebank
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
